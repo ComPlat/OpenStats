@@ -40,6 +40,13 @@ main_app_ui <- function() {
             label = NULL,
             icon = shiny::icon("question-circle")
           ),
+          shiny::tags$button(
+            type = "button",
+            class = "btn btn-default",
+            title = "Dark mode",
+            onclick = "document.documentElement.classList.toggle('openstats-dark')",
+            shiny::icon("moon")
+          ),
           htmltools::tagAppendAttributes(
             shiny::selectInput(
               "GUIDE-path", label = NULL,

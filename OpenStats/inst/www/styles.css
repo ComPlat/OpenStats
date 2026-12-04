@@ -1,3 +1,8 @@
+/* Not "dark": DataTables has its own html.dark rules, which would be inverted again */
+html.openstats-dark {
+  background: #fff;
+  filter: invert(0.9) hue-rotate(180deg);
+}
 .boxed-output {
   border: 2px solid #900C3F;
   padding: 10px;
