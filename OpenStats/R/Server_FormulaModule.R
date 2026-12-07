@@ -74,7 +74,7 @@ FormulaEditorServer <- function(id, DataModelState, ResultsState) {
       }
       tooltip <- "Select the dependent variable for your statistical model. This is the outcome you want to predict based on the independent variables."
       htmltools::div(
-        class = "boxed-output",
+        class = "card card-body d-block mt-2",
         shiny::tags$label(
           "Dependent Variable",
           class = "tooltip",
@@ -197,7 +197,7 @@ FormulaEditorServer <- function(id, DataModelState, ResultsState) {
         }
         htmltools::div(
           do.call(htmltools::tagList, element_list),
-          class = "boxed-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })

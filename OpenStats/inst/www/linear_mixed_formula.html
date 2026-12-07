@@ -19,7 +19,7 @@ th {
 </style>
 
 <div class="info-container">
-  <div class="boxed-output">
+  <div class="card card-body d-block mt-2">
     <h4><strong>1. Overview</strong></h4>
     <p>
       A <strong>Linear Mixed Model (LMM)</strong> extends the ordinary linear model by allowing
@@ -53,7 +53,7 @@ th {
   </table>
 </div>
 
-<div class="boxed-output">
+<div class="card card-body d-block mt-2">
   <h4><strong>2. Getting Started</strong></h4>
   <ol>
     <li>Select the <strong>response variable</strong> from the left-side dropdown (e.g., <code>blood_pressure</code>).</li>
@@ -67,7 +67,7 @@ th {
   </ol>
 </div>
 
-<div class="boxed-output">
+<div class="card card-body d-block mt-2">
   <h4><strong>3. The <code>|</code> Operator — Random Effects</strong></h4>
   <p>
     The vertical bar <code>|</code> separates the <em>what varies</em> from the <em>grouping variable</em>:
@@ -102,7 +102,7 @@ th {
   </p>
 </div>
 
-<div class="boxed-output">
+<div class="card card-body d-block mt-2">
   <h4><strong>Example 1 — Random Intercept: <code>blood_pressure ~ time + (1|patient)</code></strong></h4>
   <p>
     Each patient has a different baseline blood pressure. The fixed effect of <code>time</code>
@@ -153,7 +153,7 @@ th {
   </ul>
 </div>
 
-<div class="boxed-output">
+<div class="card card-body d-block mt-2">
   <h4><strong>Example 2 — Fixed Interaction + Random Intercept: <code>blood_pressure ~ treatment * time + (1|patient)</code></strong></h4>
   <p>
     Tests whether the slope of blood pressure over time differs between treatment groups.
@@ -187,7 +187,7 @@ th {
   </ul>
 </div>
 
-<div class="boxed-output">
+<div class="card card-body d-block mt-2">
   <h4><strong>4. Common Mistakes</strong></h4>
   <ul>
     <li>

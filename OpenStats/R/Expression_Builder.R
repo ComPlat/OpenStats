@@ -305,7 +305,7 @@ expr_builder_ui <- function(id, operators, colnames) {
     htmltools::div(
       htmltools::h5(names(operators)[[section_id]]),
       do.call(htmltools::tagList, section_buttons),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     )
   })
 
@@ -324,7 +324,7 @@ expr_builder_ui <- function(id, operators, colnames) {
   col_buttons <- htmltools::div(
     htmltools::h5("Variables"),
     do.call(htmltools::tagList, col_buttons),
-    class = "boxed-output"
+    class = "card card-body d-block mt-2"
   )
 
   htmltools::div(
@@ -404,7 +404,7 @@ data_wrangling_expr_builder_ui <- function(id, operators, colnames, df_name = NU
     htmltools::div(
       htmltools::h5(names(operators)[[section_id]]),
       do.call(htmltools::tagList, section_buttons),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     )
   })
 
@@ -426,7 +426,7 @@ data_wrangling_expr_builder_ui <- function(id, operators, colnames, df_name = NU
   col_buttons <- htmltools::div(
     htmltools::h5("Variables"),
     do.call(htmltools::tagList, col_buttons),
-    class = "boxed-output"
+    class = "card card-body d-block mt-2"
   )
 
   htmltools::div(

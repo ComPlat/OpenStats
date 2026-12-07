@@ -28,8 +28,8 @@ clear_log <- function() {
 # divs
 info_div <- function(message) {
   htmltools::div(
-    class = "info-box",
-    htmltools::h3(htmltools::strong(message))
+    class = "alert alert-info mt-2",
+    htmltools::strong(message)
   )
 }
 

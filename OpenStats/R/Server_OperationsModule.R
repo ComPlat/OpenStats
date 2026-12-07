@@ -52,7 +52,7 @@ OperationEditorServer <- function(id, DataModelState, ResultsState, DataWranglin
           as.data.frame()
         names(col_info) <- names(df)
         htmltools::div(
-          class = "var-box-output",
+          class = "card card-body d-block mt-2",
           htmltools::div(
             title = "This displays the current types for each column",
             shiny::renderTable({
@@ -95,7 +95,7 @@ OperationEditorServer <- function(id, DataModelState, ResultsState, DataWranglin
       iv_list <- iv_list[names(iv_list) != DataWranglingState$df_name]
       iv_ui <- lapply(names(iv_list), function(name) {
         htmltools::div(
-          class = "var-box-output",
+          class = "card card-body d-block mt-2",
           htmltools::strong(name),
           shiny::verbatimTextOutput(shiny::NS(id, paste0("iv_", name))),
           shiny::actionButton(shiny::NS(id, paste0("remove_iv_", name)), "Remove", class = "btn-danger")

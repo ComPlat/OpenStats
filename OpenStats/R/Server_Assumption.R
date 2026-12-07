@@ -17,7 +17,7 @@ assServer <- function(id, DataModelState, ResultsState) {
             title =
             "Use this test if you have want to check whether your data itself is normally distributed"
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })
@@ -32,7 +32,7 @@ assServer <- function(id, DataModelState, ResultsState) {
             title =
             "Use this test if you have a formula like 'response ~ predictor1' to check normality of the residuals of the linear model."
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })
@@ -45,7 +45,7 @@ assServer <- function(id, DataModelState, ResultsState) {
         res <- htmltools::div(
           htmltools::h4(htmltools::strong("Test of variance homogenity")),
           info_div("The Levene test can only be applied for formulas with one predictor"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
         return(res)
       }
@@ -54,7 +54,7 @@ assServer <- function(id, DataModelState, ResultsState) {
         res <- htmltools::div(
           htmltools::h4(htmltools::strong("Test of variance homogenity")),
           info_div("The Levene test can only be applied for formulas with a column as predictor"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
         return(res)
       }
@@ -62,7 +62,7 @@ assServer <- function(id, DataModelState, ResultsState) {
         res <- htmltools::div(
           htmltools::h4(htmltools::strong("Test of variance homogenity")),
           info_div("The Levene test can only be applied for formulas with none numeric predictors"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
         return(res)
       }
@@ -78,7 +78,7 @@ assServer <- function(id, DataModelState, ResultsState) {
             ),
             selectize = TRUE
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })
@@ -88,7 +88,7 @@ assServer <- function(id, DataModelState, ResultsState) {
         htmltools::div(
           htmltools::h4(htmltools::strong("Visual tests")),
           shiny::actionButton("ASS-DiagnosticPlot", "diagnostic plots"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })

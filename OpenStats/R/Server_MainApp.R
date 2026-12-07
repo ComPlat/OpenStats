@@ -3,6 +3,10 @@ app <- function() {
   ui <- main_app_ui()
 
   server <- function(input, output, session) {
+    # Without it renderUI builds tabsetPanels with Bootstrap 3 markup, which the
+    # Bootstrap 5 tab binding cannot read (e.g. input$TestsConditionedPanels stays NULL)
+    shiny::shinyOptions(bootstrapTheme = openstats_theme())
+
     # States
     # ----------------------------------------------------------
     # Create background process instance
@@ -127,7 +131,7 @@ app <- function() {
       names <- names[table_indices]
       tooltip <- "Select the active dataset (the dataset with which you can work)"
       htmltools::div(
-        class = "boxed-output",
+        class = "card card-body d-block mt-2",
         shiny::tags$label(
           "active dataset",
           class = "tooltip",
@@ -191,9 +195,12 @@ app <- function() {
           selected = NULL,
           multiple = TRUE
         ),
-        shiny::actionButton("summarize", "summarize", class = "add-button"),
-        shiny::actionButton("summarize_plot", "summarize plot", class = "add-button"),
-        class = "var-box-output"
+        htmltools::div(
+          class = "d-grid gap-2",
+          shiny::actionButton("summarize", "summarize", class = "btn-primary"),
+          shiny::actionButton("summarize_plot", "summarize plot", class = "btn-outline-primary")
+        ),
+        class = "card card-body d-block mt-2"
       )
     })
     shiny::observeEvent(input$docu_summary_dataset, {
@@ -204,7 +211,7 @@ app <- function() {
         shiny::includeHTML(path),
         easyClose = TRUE,
         footer = NULL,
-        size = "l"
+        size = "xl"
       ))
     })
 
@@ -236,7 +243,7 @@ app <- function() {
     # Message log
     # ----------------------------------------------------------
     output$message_log_btn <- shiny::renderUI({
-      shiny::actionButton("open_message_log", "Message log")
+      shiny::actionButton("open_message_log", "Message log", icon = shiny::icon("list", class = "fa-lg"))
     })
 
     output$log_modal_content <- shiny::renderUI({
@@ -273,7 +280,7 @@ app <- function() {
           shiny::modalButton("Close")
         ),
         easyClose = TRUE,
-        size = "l"
+        size = "xl"
       ))
     })
 

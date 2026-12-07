@@ -1,86 +1,76 @@
 # Build the box for a single result. Extracted so it can be inserted once per
 # new result via insertUI, instead of being rebuilt for every result on every
 # new analysis (which is what output$Results used to do).
+result_card <- function(name, ...) {
+  bslib::card(
+    id = paste0("RESULTS-result-box-", name),
+    class = "mt-3",
+    bslib::card_header(name, class = "fw-semibold"),
+    bslib::card_body(..., fillable = FALSE),
+    bslib::card_footer(
+      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-outline-danger btn-sm")
+    )
+  )
+}
+
 build_result_box <- function(name, temp) {
-  box_id <- paste0("RESULTS-result-box-", name)
   if (is.vector(temp)) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      shiny::verbatimTextOutput(paste0("RESULTS-res_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      shiny::verbatimTextOutput(paste0("RESULTS-res_", name))
     )
   } else if (is.data.frame(temp)) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      DT::DTOutput(paste0("RESULTS-res_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      DT::DTOutput(paste0("RESULTS-res_", name))
     )
   } else if (inherits(temp, "doseResponse")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
+    result_card(
+      name,
       shiny::plotOutput(paste0("RESULTS-res_dose_response_", name), width = "100%", height = "800px"),
-      shiny::actionButton(paste0("RESULTS-res_previous_", name), "Previous plot"),
-      shiny::actionButton(paste0("RESULTS-res_next_", name), "Next plot"),
-      DT::DTOutput(paste0("RESULTS-res_dose_response_df_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+      htmltools::div(
+        class = "d-flex gap-2",
+        shiny::actionButton(paste0("RESULTS-res_previous_", name), "Previous plot"),
+        shiny::actionButton(paste0("RESULTS-res_next_", name), "Next plot")
+      ),
+      DT::DTOutput(paste0("RESULTS-res_dose_response_df_", name))
     )
   } else if (inherits(temp, "diagnosticPlots")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
+    result_card(
+      name,
       shiny::plotOutput(paste0("RESULTS-res_diagnostic_", name), width = "100%", height = "800px"),
-      shiny::actionButton(paste0("RESULTS-res_previous_", name), "Previous plot"),
-      shiny::actionButton(paste0("RESULTS-res_next_", name), "Next plot"),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+      htmltools::div(
+        class = "d-flex gap-2",
+        shiny::actionButton(paste0("RESULTS-res_previous_", name), "Previous plot"),
+        shiny::actionButton(paste0("RESULTS-res_next_", name), "Next plot")
+      )
     )
   } else if (inherits(temp, "plot")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      shiny::plotOutput(paste0("RESULTS-res_", name), width = "100%", height = "800px"),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      shiny::plotOutput(paste0("RESULTS-res_", name), width = "100%", height = "800px")
     )
   } else if (inherits(temp, "summaryModel")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
+    result_card(
+      name,
       shiny::plotOutput(paste0("RESULTS-res_plot_", name)),
       DT::DTOutput(paste0("RESULTS-res_summary_", name)),
-      DT::DTOutput(paste0("RESULTS-res_information_criterion_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+      DT::DTOutput(paste0("RESULTS-res_information_criterion_", name))
     )
   } else if (inherits(temp, "summaryDataFrame")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      DT::DTOutput(paste0("RESULTS-res_summary_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      DT::DTOutput(paste0("RESULTS-res_summary_", name))
     )
   } else if (inherits(temp, "summaryPlotDataFrame")) {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      shiny::plotOutput(paste0("RESULTS-res_summary_plot_", name), width = "100%", height = "800px"),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      shiny::plotOutput(paste0("RESULTS-res_summary_plot_", name), width = "100%", height = "800px")
     )
   } else {
-    htmltools::div(
-      id = box_id,
-      class = "var-box-output",
-      htmltools::div(class = "var-box-name", name),
-      shiny::verbatimTextOutput(paste0("RESULTS-res_", name)),
-      shiny::actionButton(paste0("RESULTS-remove_res_", name), "Remove", class = "btn-danger")
+    result_card(
+      name,
+      shiny::verbatimTextOutput(paste0("RESULTS-res_", name))
     )
   }
 }
@@ -96,25 +86,26 @@ ResultsListServer <- function(id, DataModelState, ResultsState, MethodState, con
       if (conditional_panels() == "DataWrangling") {
         return(
           htmltools::div(
-            class = "var-box-output",
-            htmltools::h3(htmltools::strong("The results are displayed in the other tabs"))
+            class = "alert alert-secondary mt-3",
+            "The results are displayed in the other tabs"
           )
         )
       }
       if (MethodState$method == "Default") {
         htmltools::div(
-          class = "var-box-output",
-          htmltools::h3(htmltools::strong("Results")),
-          htmltools::p("The following list contains the results"),
-          shiny::actionButton("RESULTS-download", "Save"),
-          shiny::textInput("RESULTS-user_filename", "Set filename", value = "")
+          class = "d-flex align-items-end gap-2 mt-3",
+          htmltools::h4("Results", class = "me-auto mb-0"),
+          htmltools::tagAppendAttributes(
+            shiny::textInput("RESULTS-user_filename", NULL, value = "", placeholder = "Filename"),
+            class = "mb-0"
+          ),
+          shiny::actionButton("RESULTS-download", "Save", icon = shiny::icon("download"), class = "btn-primary")
         )
       } else if (MethodState$method %in% c("DoseResponse", "VariationStatistics")) {
         htmltools::div(
-          class = "var-box-output",
-          htmltools::h3(htmltools::strong("Results")),
-          htmltools::p("The following list contains the results"),
-          shiny::actionButton("RESULTS-download", "Save")
+          class = "d-flex align-items-end gap-2 mt-3",
+          htmltools::h4("Results", class = "me-auto mb-0"),
+          shiny::actionButton("RESULTS-download", "Save", icon = shiny::icon("download"), class = "btn-primary")
         )
       }
     })

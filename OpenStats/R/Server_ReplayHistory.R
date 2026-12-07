@@ -2,7 +2,7 @@ HistoryEditorServer <- function(id, DataModelState, ResultsState, DataWranglingS
   shiny::moduleServer(id, function(input, output, session) {
 
     output[["ReplayHistory"]] <- shiny::renderUI({
-      shiny::actionButton("HISTORY-replay_history", "Replay history", class = "add-button",
+      shiny::actionButton("HISTORY-replay_history", "Replay history", class = "btn-primary",
         title = "Copy the history (json format) into the text field and apply it to the current data set")
     })
 

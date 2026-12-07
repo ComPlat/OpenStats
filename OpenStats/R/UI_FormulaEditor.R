@@ -21,15 +21,15 @@ FormulaEditorUI <- function(id) {
           shiny::uiOutput(shiny::NS(id, "glm_link_fct_dropdown")),
           shiny::uiOutput(shiny::NS(id, "optim_predefined_equations")),
           shiny::uiOutput(shiny::NS(id, "optim_boundaries_and_method")),
-          class = "boxed-output"
+          class = "card card-body d-block mt-2"
         )
       ),
       shiny::column(
         width = 6,
         htmltools::div(
           shiny::uiOutput(shiny::NS(id, "buttons")),
-          shiny::actionButton(shiny::NS(id, "create_formula"), "Create statistical model", class = "create_button"),
-          class = "boxed-output"
+          shiny::actionButton(shiny::NS(id, "create_formula"), "Create statistical model", class = "btn-primary btn-lg"),
+          class = "card card-body d-block mt-2"
         )
       )
     )
@@ -42,7 +42,7 @@ FormulaEditorModalUI <- function(id) {
   htmltools::div(
     id = "formula_modal", class = "modal fade", tabindex = "-1", role = "dialog",
     htmltools::div(
-      class = "modal-dialog modal-lg", role = "document",
+      class = "modal-dialog modal-xl", role = "document",
       htmltools::div(
         class = "modal-content",
         htmltools::div(
@@ -50,9 +50,13 @@ FormulaEditorModalUI <- function(id) {
           htmltools::h4(
             class = "modal-title",
             htmltools::div(
-              style = "display: flex; align-items: center; justify-content: space-between;",
+              class = "d-flex align-items-center gap-3",
               htmltools::span("FormulaEditor"),
-              shiny::actionButton(shiny::NS(id, "formula_docu"), label = NULL, icon = shiny::icon("question-circle"))
+              shiny::actionButton(
+                shiny::NS(id, "formula_docu"), label = "Help",
+                icon = shiny::icon("circle-question", class = "fa-lg"),
+                class = "btn-sm"
+              )
             )
           )
         ),
@@ -60,7 +64,7 @@ FormulaEditorModalUI <- function(id) {
         htmltools::div(
           class = "modal-footer",
           htmltools::tags$button(
-            type = "button", class = "btn btn-default",
+            type = "button", class = "btn btn-secondary",
             `data-dismiss` = "modal", `data-bs-dismiss` = "modal",
             "Close"
           )

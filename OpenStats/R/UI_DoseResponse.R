@@ -8,14 +8,14 @@ DoseResponseSidebarUI <- function(id) {
       shiny::uiOutput(shiny::NS(id, "Percentage")),
       shiny::uiOutput(shiny::NS(id, "typeSelector")),
       shiny::uiOutput(shiny::NS(id, "DoseResponseUI")),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     ),
     htmltools::br(),
     htmltools::br(),
     htmltools::div(
       htmltools::h4("Primary Assay"),
       shiny::uiOutput(shiny::NS(id, "primaryAssayUI")),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     )
   )
 }

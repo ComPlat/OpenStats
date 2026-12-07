@@ -1,31 +1,21 @@
 OperatorSidebarUI <- function(id) {
   shiny::tabPanel(
     "DataWrangling",
-    htmltools::br(),
     htmltools::div(
-      class = "boxed-output",
+      class = "card card-body d-block mt-2",
       shiny::uiOutput(shiny::NS(id, "column_apply"))
     ),
-    htmltools::br(),
     htmltools::div(
-      class = "boxed-output",
-      shiny::fluidRow(
-        shiny::column(
-          7,
-          shiny::textInput(shiny::NS(id, "iv"), "Intermediate variable name:", value = ""),
-          shiny::actionButton(shiny::NS(id, "run_op_intermediate"), "Run operation and store intermediate results")
-        )
-      )
+      class = "card card-body d-block mt-2",
+      shiny::textInput(shiny::NS(id, "iv"), "Intermediate variable name:", value = "", width = "100%"),
+      shiny::actionButton(shiny::NS(id, "run_op_intermediate"), "Store as intermediate result", class = "w-100",
+        title = "Run operation and store intermediate results")
     ),
     htmltools::div(
-      class = "boxed-output",
-      shiny::fluidRow(
-        shiny::column(
-          7,
-          shiny::textInput(shiny::NS(id, "nc"), "New column name:", value = ""),
-          shiny::actionButton(shiny::NS(id, "run_op"), "Run operation and append to dataset")
-        )
-      )
+      class = "card card-body d-block mt-2",
+      shiny::textInput(shiny::NS(id, "nc"), "New column name:", value = "", width = "100%"),
+      shiny::actionButton(shiny::NS(id, "run_op"), "Append as new column", class = "w-100",
+        title = "Run operation and append to dataset")
     )
   )
 }
@@ -34,7 +24,7 @@ OperatorEditorUI <- function(id) {
   ui <- shiny::fluidPage(
     htmltools::div(
       shiny::uiOutput(shiny::NS(id, "builder")),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     ),
     shiny::uiOutput(shiny::NS(id, "intermediate_results"))
   )

@@ -7,9 +7,10 @@ OpenSplitByGroupServer <- function(id, DataModelState, ResultsState, MethodState
       if (is.null(DataModelState$backup_df)) {
         return(
           htmltools::div(
-            class = "boxed-output",
+            class = "card card-body d-block mt-2",
             shiny::actionButton("OPENSPLITBYGROUP-open_split_by_group",
               "Open the split by group functionality",
+              class = "w-100",
               title = "Open the split by group helper window"
             ))
         )
@@ -17,6 +18,7 @@ OpenSplitByGroupServer <- function(id, DataModelState, ResultsState, MethodState
         return(
           shiny::actionButton("OPENSPLITBYGROUP-remove_filter",
             "Remove the filter from the dataset",
+            class = "w-100 mt-2",
             title = "remove the filter of the dataset",
             disabled = is.null(DataModelState$backup_df) || !is.data.frame(DataModelState$backup_df)
           )
@@ -29,7 +31,7 @@ OpenSplitByGroupServer <- function(id, DataModelState, ResultsState, MethodState
         title = "SplitByGroup",
         SplitByGroupUI("SG"),
         easyClose = TRUE,
-        size = "l",
+        size = "xl",
         footer = NULL
       ))
     })

@@ -24,7 +24,7 @@ pairwise_comparisons_ui <- function(ParametricOrNonParametric) {
       "Run pairwise comparisons",
       title = title_button
     ),
-    class = "var-box-output"
+    class = "card card-body d-block mt-2"
   )
 }
 # -----------------------------------------------------------------------------------
@@ -47,7 +47,7 @@ testsUIServer <- function(id, DataModelState, ResultsState) {
             ),
             inline = TRUE
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })
@@ -101,7 +101,7 @@ LinearParametricTestsUISidebarServer <- function(id, DataModelState, ResultsStat
           "t test",
           title = "Independent two-sample t-test. Compares the means of two independent groups. Paired t-tests are currently not supported."
         ),
-        class = "var-box-output"
+        class = "card card-body d-block mt-2"
       )
     }
     parametric_more_than_two_groups <- function() {
@@ -125,7 +125,7 @@ LinearParametricTestsUISidebarServer <- function(id, DataModelState, ResultsStat
       }
       htmltools::div(
         do.call(htmltools::tagList, ui_elements),
-        class = "var-box-output"
+        class = "card card-body d-block mt-2"
       )
     }
 
@@ -153,7 +153,7 @@ LinearParametricTestsUISidebarServer <- function(id, DataModelState, ResultsStat
           ),
           shiny::uiOutput(shiny::NS(id, "padjUI")),
           shiny::actionButton(shiny::NS(id, "PostHocTest"), "run test"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
         ui_elements[[length(ui_elements) + 1L]] <- htmltools::br()
       }
@@ -251,7 +251,7 @@ LinearNonParametricTestsUISidebarServer <- function(id, DataModelState, ResultsS
           "Wilcoxon test",
           title = "Wilcoxon rank-sum test (Mann-Whitney test). A non-parametric alternative to the independent two-sample t-test for comparing two independent groups. Paired tests are currently not supported."
         ),
-        class = "var-box-output"
+        class = "card card-body d-block mt-2"
       )
     }
 
@@ -262,7 +262,7 @@ LinearNonParametricTestsUISidebarServer <- function(id, DataModelState, ResultsS
           shiny::actionButton(shiny::NS(id, "kruskalTest"), "Kruskal-Wallis Test",
             title = "Use the Kruskal-Wallis test when comparing more than two groups but the assumptions of normality or equal variances are not met. It is a non-parametric test. For more information see the Assumption tab"
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
       if (problem_small_enough_for_permutation_ANOVA(DataModelState)) {
@@ -278,7 +278,7 @@ LinearNonParametricTestsUISidebarServer <- function(id, DataModelState, ResultsS
               title = "Uses permutation resampling to compute the p-value for the ANOVA test statistic. Useful when the normality assumption is doubtful. Observations must still be independent and exchangeable under the null hypothesis."
             )
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       }
       if (length(ui_elements) >= 1L) {
@@ -315,7 +315,7 @@ LinearNonParametricTestsUISidebarServer <- function(id, DataModelState, ResultsS
           ),
           shiny::uiOutput(shiny::NS(id, "padjUI")),
           shiny::actionButton(shiny::NS(id, "PostHocTest"), "run test"),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
         ui_elements[[length(ui_elements) + 1L]] <- htmltools::br()
       }
@@ -433,7 +433,7 @@ LinearMixedTestsUISidebarServer <- function(id, DataModelState, ResultsState) {
             "ANOVA",
             title = ""
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         ),
         htmltools::div(
           shiny::sliderInput(shiny::NS(id, "perm"), "Number of Permutations",
@@ -447,7 +447,7 @@ LinearMixedTestsUISidebarServer <- function(id, DataModelState, ResultsState) {
               title = "Uses permutation resampling to compute the p-value for the ANOVA test statistic. Useful when the normality assumption is doubtful. Observations must still be independent and exchangeable under the null hypothesis."
             )
           ),
-          class = "var-box-output"
+          class = "card card-body d-block mt-2"
         )
       )
     }
@@ -517,7 +517,7 @@ CorrelationTestsUISidebarServer <- function(id, DataModelState, ResultsState) {
         )
       }
       htmltools::div(
-        htmltools::br(),
+        class = "card card-body d-block mt-2",
         shiny::sliderInput("TESTS-conflevel", "Confidence level of the interval",
           min = 0, max = 1, value = 0.95
         ),
@@ -529,17 +529,20 @@ CorrelationTestsUISidebarServer <- function(id, DataModelState, ResultsState) {
             "Greater" = "greater"
           )
         ),
-        shiny::actionButton("TESTS-pear", "Pearson correlation",
-          title =
-          "Measures the linear relationship between two continuous variables. Assumes normal distribution and equal variance."
-        ),
-        shiny::actionButton("TESTS-spear", "Spearman correlation",
-          title =
-          "Measures the monotonic relationship between two variables using ranks. Suitable for ordinal data or non-linear relationships."
-        ),
-        shiny::actionButton("TESTS-kendall", "Kendall correlation",
-          title =
-          "Measures the strength of dependence between two variables based on rank concordance. Works well with small samples or tied ranks."
+        htmltools::div(
+          class = "d-grid gap-2",
+          shiny::actionButton("TESTS-pear", "Pearson correlation",
+            title =
+            "Measures the linear relationship between two continuous variables. Assumes normal distribution and equal variance."
+          ),
+          shiny::actionButton("TESTS-spear", "Spearman correlation",
+            title =
+            "Measures the monotonic relationship between two variables using ranks. Suitable for ordinal data or non-linear relationships."
+          ),
+          shiny::actionButton("TESTS-kendall", "Kendall correlation",
+            title =
+            "Measures the strength of dependence between two variables based on rank concordance. Works well with small samples or tied ranks."
+          )
         )
       )
     })

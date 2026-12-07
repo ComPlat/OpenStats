@@ -136,7 +136,7 @@ visServer <- function(id, DataModelState, ResultsState) {
         shiny::uiOutput("VIS-TypeXUI"),
         shiny::uiOutput("VIS-XRangeUI"),
         shiny::uiOutput("VIS-YRangeUI"),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       )
     })
 
@@ -196,13 +196,13 @@ visServer <- function(id, DataModelState, ResultsState) {
       if(!is.null(vcp) && vcp == "Histograms") {
         htmltools::div(
           shiny::uiOutput("VIS-yVarUI"),
-          class = "boxed-output"
+          class = "card card-body d-block mt-2"
         )
       } else {
         htmltools::div(
           shiny::uiOutput("VIS-xVarUI"),
           shiny::uiOutput("VIS-yVarUI"),
-          class = "boxed-output"
+          class = "card card-body d-block mt-2"
         )
       }
     })
@@ -243,7 +243,7 @@ visServer <- function(id, DataModelState, ResultsState) {
           ),
           selectize = TRUE
         ),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       )
     })
     output[["fillUI"]] <- shiny::renderUI({
@@ -281,7 +281,7 @@ visServer <- function(id, DataModelState, ResultsState) {
           ),
           selectize = FALSE
         ),
-        class = "boxed-output",
+        class = "card card-body d-block mt-2",
       )
     })
     output[["histUI"]] <- shiny::renderUI({
@@ -302,7 +302,7 @@ visServer <- function(id, DataModelState, ResultsState) {
           choices = c(frequency = "frequency", density = "density"),
           selected = "frequency"
         ),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       )
     })
 
@@ -355,7 +355,7 @@ visServer <- function(id, DataModelState, ResultsState) {
       htmltools::div(
         shiny::uiOutput("VIS-facetByUI"),
         shiny::uiOutput("VIS-facetScalesUI"),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       )
     })
 

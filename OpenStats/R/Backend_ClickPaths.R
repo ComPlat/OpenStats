@@ -18,9 +18,9 @@ click_path_tab_V1_2 <- function(tab, label) {
 
 # skip_if_model: as first part of another path, skipped when a model is shown in the sidebar
 click_path_linear_model_V1_2 <- function(skip_if_model) {
-  model_exists <- if (skip_if_model) ", #OPENFORMULA-formulaUI .var-box-output" else ""
+  model_exists <- if (skip_if_model) ", #OPENFORMULA-formulaUI .card" else ""
   # "" instead of NULL: jsonlite turns NULL into {}, which is truthy in JS
-  only_model_exists <- if (skip_if_model) "#OPENFORMULA-formulaUI .var-box-output" else ""
+  only_model_exists <- if (skip_if_model) "#OPENFORMULA-formulaUI .card" else ""
   list(
     list(
       label = "'Open formula editor' in the sidebar",

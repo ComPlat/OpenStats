@@ -3,7 +3,7 @@ HistorySidebarUI <- function(id) {
     "History",
     htmltools::div(
       shiny::uiOutput(shiny::NS(id, "ReplayHistory")),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     )
   )
 }
@@ -13,7 +13,7 @@ HistoryEditorUI <- function(id) {
   ui <- shiny::fluidPage(
     htmltools::div(
       shiny::textAreaInput(shiny::NS(id, "history_string"), "History-JSON:", value = "", rows = 12),
-      class = "boxed-output"
+      class = "card card-body d-block mt-2"
     )
   )
 }

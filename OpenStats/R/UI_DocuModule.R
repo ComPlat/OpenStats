@@ -98,7 +98,7 @@ show_docu <- function(input, DataModelState) {
         shiny::includeHTML(path2),
         easyClose = TRUE,
         footer = NULL,
-        size = "l"
+        size = "xl"
       ))
     } else {
       path <- path_list[[1]]
@@ -111,7 +111,8 @@ show_docu <- function(input, DataModelState) {
         title = title,
         shiny::includeHTML(path),
         easyClose = TRUE,
-        footer = NULL
+        footer = NULL,
+        size = "xl"
       ))
     }
   })
@@ -127,7 +128,7 @@ show_docu <- function(input, DataModelState) {
       shiny::includeHTML(path_list[[1]]),
       easyClose = TRUE,
       footer = NULL,
-      size = "l"
+      size = "xl"
     ))
   })
 
@@ -139,7 +140,7 @@ show_docu <- function(input, DataModelState) {
       shiny::includeHTML(path_list[[1]]),
       easyClose = TRUE,
       footer = NULL,
-      size = "l"
+      size = "xl"
     ))
   })
 

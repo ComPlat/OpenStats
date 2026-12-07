@@ -5,9 +5,10 @@ OpenFormulaServer <- function(id, DataModelState, ResultsState, MethodState, con
         return()
       }
       htmltools::div(
-        class = "boxed-output",
+        class = "card card-body d-block mt-2",
         shiny::actionButton("OPENFORMULA-open_formula_editor",
           "Open formula editor",
+          class = "w-100",
           title = "Open the formula editor to create or modify a formula"
         )
       )
@@ -24,7 +25,7 @@ OpenFormulaServer <- function(id, DataModelState, ResultsState, MethodState, con
         shiny::renderUI({
           if (inherits(DataModelState$formula, "LinearFormula")) {
             htmltools::div(
-              class = "var-box-output",
+              class = "card card-body d-block mt-2",
               shiny::fluidRow(
                 shiny::column(
                   width = 6,
@@ -43,7 +44,7 @@ OpenFormulaServer <- function(id, DataModelState, ResultsState, MethodState, con
             )
           } else if (inherits(DataModelState$formula, "GeneralisedLinearFormula")) {
             htmltools::div(
-              class = "var-box-output",
+              class = "card card-body d-block mt-2",
               shiny::fluidRow(
                 shiny::column(
                   width = 6,
@@ -66,7 +67,7 @@ OpenFormulaServer <- function(id, DataModelState, ResultsState, MethodState, con
             )
           } else if (inherits(DataModelState$formula, "OptimFormula")) {
             htmltools::div(
-              class = "var-box-output",
+              class = "card card-body d-block mt-2",
               shiny::fluidRow(
                 shiny::column(
                   width = 6,
@@ -92,7 +93,7 @@ OpenFormulaServer <- function(id, DataModelState, ResultsState, MethodState, con
             )
           } else if (inherits(DataModelState$formula, "LinearMixedFormula")) {
             htmltools::div(
-              class = "var-box-output",
+              class = "card card-body d-block mt-2",
               shiny::fluidRow(
                 shiny::column(
                   width = 6,

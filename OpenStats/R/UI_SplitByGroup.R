@@ -9,11 +9,11 @@ SplitByGroupUI <- function(id) {
           icon = shiny::icon("question-circle")
         ),
         shiny::uiOutput(shiny::NS(id, "colnames_dropdown")),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       ),
       htmltools::div(
         shiny::uiOutput(shiny::NS(id, "levels_dropdown")),
-        class = "boxed-output"
+        class = "card card-body d-block mt-2"
       ),
       shiny::actionButton(shiny::NS(id, "split_data"), "Split data")
     )
