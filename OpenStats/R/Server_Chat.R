@@ -11,6 +11,8 @@ llm_system_prompt_V1_2 <- paste(
   "Never announce an analysis without calling its tool.",
   "After get_state, call the analysis tool in the same turn.",
   "Analyses are grouped in toolboxes; choose one with choose_toolbox to get its tools.",
+  "If the tool for a request is not available, switch the toolbox with choose_toolbox;",
+  "never claim an analysis is impossible because its tool is missing.",
   "After create_formula, always choose the toolbox assumptions and call diagnostic_plots.",
   "Run post hoc tests (toolbox posthoc) only after a significant global test (toolbox tests).",
   "Interpret models with the effects (estimated means, differences, slopes),",

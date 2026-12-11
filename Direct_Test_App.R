@@ -1,4 +1,4 @@
-# install.packages("..", type = "source", repo = NULL)
+# install.packages("./OpenStats/", type = "source", repo = NULL)
 models <- list(
   "kit.mistral-small-4-119b-a8b",
   "kit.deepseek-v4-flash",
@@ -13,7 +13,7 @@ kit_key <- function() {
 options(OpenStats.llm = function() {
   ellmer::chat_openai_compatible(
     base_url = "https://ki-toolbox.scc.kit.edu/api",
-    model = models[[3L]],
+    model = models[[1L]],
     credentials = kit_key
   )
 })
@@ -26,3 +26,6 @@ files <- list.files(".")
 trash <- lapply(files, source)
 app <- app()
 shiny::shinyApp(app$ui, app$server)
+
+Sys.setenv(RUN_MODE = "SERVER")
+OpenStats::open_stats()

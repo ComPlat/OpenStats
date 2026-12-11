@@ -218,7 +218,13 @@ drawplot <- function(df, abs_col, conc_col, unit, model, valid_points, title,
 
   min_conc <- min(df[, conc_col])
   max_conc <- max(df[, conc_col])
-  grid <- seq(min_conc, max_conc, 0.1)
+  # Log-spaced so the curve stays smooth on a log x-axis; a fixed step
+  # leaves one straight segment over the lowest decade(s)
+  grid <- if (min_conc > 0) {
+    exp(seq(log(min_conc), log(max_conc), length.out = 300))
+  } else {
+    seq(min_conc, max_conc, length.out = 300)
+  }
   plotFct <- (model$curve)[[1]]
   res <- plotFct(grid)
   data <- data.frame(

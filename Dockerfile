@@ -49,7 +49,14 @@ RUN install2.r --error --skipinstalled \
   permutes \
   buildmer \
   rlang \
-  permuco
+  permuco \
+  bslib \
+  lme4 \
+  reformulas \
+  ellmer \
+  shinychat \
+  promises \
+  later
 
 # Create writable directories as root and assign them to shiny
 RUN mkdir -p /home/shiny/results \
@@ -58,15 +65,13 @@ RUN mkdir -p /home/shiny/results \
  && chown -R shiny:shiny /srv/shiny-server
 
 # Copy package sources
-COPY ./MTT/ /tmp/MTT
 COPY ./comeln/ /tmp/comeln
 COPY ./OpenStats/ /tmp/OpenStats
 
 # Install local packages
-RUN R CMD INSTALL /tmp/MTT && \
-    R CMD INSTALL /tmp/comeln && \
+RUN R CMD INSTALL /tmp/comeln && \
     R CMD INSTALL /tmp/OpenStats && \
-    rm -rf /tmp/MTT /tmp/comeln /tmp/OpenStats
+    rm -rf /tmp/comeln /tmp/OpenStats
 
 # Copy Shiny app entrypoint for Shiny Server
 COPY ./Start_Server_App.R /srv/shiny-server/OpenStats/app.R

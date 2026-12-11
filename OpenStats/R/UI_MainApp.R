@@ -116,7 +116,7 @@ main_app_ui <- function() {
     bslib::navset_card_underline(
       bslib::nav_panel(
         "Data",
-        DT::DTOutput("df")
+        DT::DTOutput("df", fill = FALSE)
       ),
       bslib::nav_panel(
         "DataWrangling",
@@ -142,10 +142,11 @@ main_app_ui <- function() {
         "History",
         HistoryEditorUI("HISTORY")
       ),
-      bslib::nav_panel(
-        "Chat",
-        ChatUI("CHAT")
-      ),
+      # Chat hidden for release 1.3
+      # bslib::nav_panel(
+      #   "Chat",
+      #   ChatUI("CHAT")
+      # ),
       id = "conditionedPanels"
     ),
     resultsUI("RESULTS"),

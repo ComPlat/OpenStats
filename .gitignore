@@ -18,3 +18,6 @@ Antrag/
 *.o
 *.so
 *.dll
+*.mp4
+development/video_dose_response.R
+development/videos/video_eln_workflow.R

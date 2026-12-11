@@ -1,7 +1,7 @@
 Package: OpenStats
 Type: Package
 Title: Statistical Analysis in the Web for Biologists and Chemists
-Version: 1.2
+Version: 1.3
 Date: 2026-05-04
 Authors@R: person(given = "Krämer",
     family = "Konrad",
