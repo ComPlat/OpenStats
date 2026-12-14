@@ -127,23 +127,33 @@ read_well <- function(well) {
   nrow <- length(well$readouts)
   if (nrow == 0) {
     res <- data.frame(
-      conc = NA, name = NA, values = NA,
-      readout_id = NA, well_id = NA, sample_id = NA
+      conc = NA, conc_unit = NA, name = NA, values = NA,
+      value_unit = NA, readout_id = NA, well_id = NA, sample_id = NA
     )
     res <- res[!is.na(res$values), ]
     return(res)
   }
+  if (is.null(well$sample)) {
+    stop(sprintf(
+      "Well %s has readouts but no sample. Add a sample to the well in the ELN before importing the data.",
+      well$id
+    ))
+  }
   res <- data.frame(
     conc = rep(NA, nrow),
+    conc_unit = rep(NA, nrow),
     name = rep(NA, nrow),
     values = rep(NA, nrow),
-    unit = rep(NA, nrow)
+    value_unit = rep(NA, nrow)
   )
   res$values <- sapply(well$readouts, function(read) {
     read$value |> as.numeric()
   })
-  res$unit <- sapply(well$readouts, function(read) {
-    read$unit |> as.character()
+  # The ELN sends the concentration as molarity, which is
+  # always mol/L; the readout unit only describes the values
+  res$conc_unit <- "M"
+  res$value_unit <- sapply(well$readouts, function(read) {
+    if (is.null(read$unit)) NA_character_ else as.character(read$unit)
   })
   res$conc <- well$sample$conc
   res$name <- well$sample$short_label |> env_import_export_dose_response_V1_2$extract_sample_name()
@@ -203,7 +213,7 @@ import_dose_response_json <- function(path, DataModelState, ResultsState, Method
     ))
   }
   tapply(DataModelState$df, DataModelState$df$name, function(block) {
-    units <- unique(block$unit)
+    units <- unique(block$conc_unit)
     if (length(units) != 1L) {
       stop(sprintf("Found for sample %s multiple units: %s",
         unique(block$name), paste(units, collapse = ", ")
